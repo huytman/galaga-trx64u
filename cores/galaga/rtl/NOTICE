@@ -14,7 +14,9 @@ Dar's terms, word for word from the head of galaga.vhd:
     -- Use at your own risk
 This repository and the .cor carry no program or graphics ROM: the user makes galaga.rom (romtool/make_galaga_rom.py) and puts it on the stick. The small colour
 and sound PROM tables (rgb, bg_palette, sp_palette, sound_seq, sound_samples) are VHDL files of the upstream repository.
-Dar's terms and the GPL-3.0 of the host and of the files below do not go together strictly. For personal use only until that is settled with the host's author.
+Dar's terms and the GPL-3.0 of the host and of the files below do not go together strictly. The host's author, Alex Damhuis (Jondalar), was asked about this
+core (January 2027), as for Defender before it, and answered: "If you want to contribute - send a PR to the registry and submit the core :-)".
+This project takes that as his permission for the files he wrote. Dar's files keep Dar's terms above, and third-party files keep the licences in their headers.
 
 Not vendored: the MiSTer top (Arcade-Galaga.sv), sys/, the PLL, hiscore.v, pause.v, galaga_video.vhd.
 

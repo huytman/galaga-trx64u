@@ -1,7 +1,7 @@
 # Galaga for the TRX64 MultiCore (Commodore 64 Ultimate)
 
 Dar's Galaga machine (MiSTer Arcade-Galaga) with an upright picture on HDMI. **State:** experimental. 0.2.1 is played on a C64 Ultimate (XC7A50T, HDMI): game, sound, Reset, the saved high scores and USB gamepads work.
-Licences and changes to the upstream files: `rtl/NOTICE`. Ask the host's author before publishing a `.cor` or this repository.
+Licences and changes to the upstream files: `rtl/NOTICE`.
 
 ## The ROM image
 
@@ -19,6 +19,9 @@ The five best scores and names are kept in `galaga.hi` in the core's folder `sav
 | Fire | SPACE | fire | lower face button |
 | Coin | 5 or F7 | | Select |
 | Start 1, 2 players | 1, 2 | | Start (1 player) |
+
+A C64 joystick has no coin or start button: use the keyboard for those. Tried on a C64 Ultimate: a standard C64 joystick, and an 8BitDo Ultimate 2C gamepad on its USB cable.
+Other pads may need "Map buttons" in the menu.
 
 Two players take turns, as on the upright cabinet; every stick and pad works for whoever's turn it is.
 The core's hotkeys need CTRL. The DIP switches are in the menu under GALAGA (they count from the next reset), "Rotate picture" is under Video.

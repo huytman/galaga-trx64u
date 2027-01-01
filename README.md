@@ -46,7 +46,7 @@ Other versions of Galaga, such as Namco's, are not supported. Please do not ask 
 
 ## Play
 
-5 is coin, 1 or 2 starts, `,` and `.` move, Space fires. All controls, the high scores and how the core works: [cores/galaga/README.md](cores/galaga/README.md).
+5 is coin, 1 or 2 starts, `,` and `.` move, Space fires. A C64 joystick moves and fires (coin and start stay on the keyboard); a USB gamepad does all of it: Select is coin, Start starts. All controls, the high scores and how the core works: [cores/galaga/README.md](cores/galaga/README.md).
 
 ## Licences
 
