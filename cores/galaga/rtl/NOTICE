@@ -1,0 +1,75 @@
+Galaga core: vendored upstream sources (cores/galaga/rtl/src)
+=============================================================
+
+Upstream:  https://github.com/MiSTer-devel/Arcade-Galaga_MiSTer
+Commit:    7f89f576c68a7a09dbd2d3377e3350341c890915
+Machine:   "Galaga Midway" by Dar (darfpga): galaga.vhd, gen_video.vhd, sound_machine.vhd, stars.vhd, stars_machine.vhd, mb88.vhd and the PROM tables
+CPUs:      T80 (Daniel Wallner, with MiSTer's later changes; terms in the file headers)
+RAM:       gen_ram.vhd (Peter Wendrich, syntiac, changed by Dar)
+
+Dar's terms, word for word from the head of galaga.vhd:
+    -- Educational use only
+    -- Do not redistribute synthetized file with roms
+    -- Do not redistribute roms whatever the form
+    -- Use at your own risk
+This repository and the .cor carry no program or graphics ROM: the user makes galaga.rom (romtool/make_galaga_rom.py) and puts it on the stick. The small colour
+and sound PROM tables (rgb, bg_palette, sp_palette, sound_seq, sound_samples) are VHDL files of the upstream repository.
+Dar's terms and the GPL-3.0 of the host and of the files below do not go together strictly. For personal use only until that is settled with the host's author.
+
+Not vendored: the MiSTer top (Arcade-Galaga.sv), sys/, the PLL, hiscore.v, pause.v, galaga_video.vhd.
+
+Changed:
+- galaga.vhd: Quartus shorthand `: work.dpram` -> `: entity work.dpram` (7 times); the background palette index in parentheses,
+  `'1' & (hcnt(1 downto 0) xor (flip_hs & flip_hs))` (2 times), as the standard's operator precedence reads it differently from Quartus; the DIP switch index
+  mux_addr(3 downto 0) -> (2 downto 0) (2 times), 8 switches.
+- gen_video.vhd: hsync_base and vsync_base have start values (175, 250), the vertical sync compares use to_integer(vcntReg).
+- galaga.vhd also: the RAM unit is galaga_dpram and the three filters of the explosion sounds are galaga_lpf (below).
+- sound_lpf.vhd: the integer signals start at 0. Not built: it is the reference sim/l2/tb_lpf.vhd compares galaga_lpf.vhd with.
+- dpram.vhd is not here. galaga_dpram.vhd (new, GPL-3.0-or-later) has its ports and wraps ../galaga_tdpram.v, a true dual port RAM that Vivado takes as block RAM.
+  It may not be called dpram: the host has a unit of that name in the same library, which its USB code uses.
+- galaga_lpf.vhd (new, GPL-3.0-or-later): the arithmetic of sound_lpf.vhd, sample for sample, on one multiplier in place of 14 (12400 LUTs less for the three).
+The changes do not alter what the machine does.
+
+sha256 of the upstream files and of the files here (tools/make_notice.py):
+  T80.vhd            upstream 2d88948337f54eae347a365261f19a8d7a2b75b7b3e4a940f9c90f96ca644de0
+                     here     the same
+  T80_ALU.vhd        upstream 00db0fe21f520a4b6905e5b947e56198f8281380481466a3b7ffb5b711cab01d
+                     here     the same
+  T80_MCode.vhd      upstream e702819058076ef5cd84eead1985015ad7fc638e6f568dc2f76037f26adc9f2d
+                     here     the same
+  T80_Pack.vhd       upstream b3997ba15a7524e4ff44d4c558f5a301e1f19038e9fc879ef2e54c3a2072fbac
+                     here     the same
+  T80_Reg.vhd        upstream 93960d4663926a949521a3b1007896056a469e9a8d4aaa24627772defbb2c398
+                     here     the same
+  T80se.vhd          upstream 1453ee9a7573e2fef8fa2739f6360779347c4aad283939d1f824018234314230
+                     here     the same
+  bg_palette.vhd     upstream 26a68d600d28661a39499818612d195f124dfda59441259fa26547d0bc6f5049
+                     here     the same
+  galaga.vhd         upstream ae8a64ce2b3417d7a3758f995720301012a7c2d95aae03ff492b9379a43b1c37
+                     here     f333d7f0e60f6bfe1a6800ebaaa1aacaa1e24b77ed4a44ab4092227b2ea35475 CHANGED
+  gen_ram.vhd        upstream 6be42c42c0e247a98e12bfe9680be03b27f539cf8ee6bb338af7be017c806370
+                     here     the same
+  gen_video.vhd      upstream 838cd2383a62b5e34b4be30f22b1cb9140158a9dc34070358055f32bb8c8946b
+                     here     d7f87aab52600fe9f026d79767b385d685d0c70ac3e3c0a8d79e327cbf207fba CHANGED
+  mb88.vhd           upstream bcde87eb9c02a3b64de1754991066820c48058cd44bf8893419f9d0be506e0ba
+                     here     the same
+  rgb.vhd            upstream 93e2f52c0e938cfc4ab159768f13017cbeb8fda9df2c6bc3364861ec46449c35
+                     here     the same
+  sound_lpf.vhd      upstream c2e593347dabca3538af0dd8cb61ea5498cd9f4dfd6b00d97441e0d4ad9d89ea
+                     here     938bead332d839c9409ea8ec58ccd57085c271ac5263227e413eef035d984ff5 CHANGED
+  sound_machine.vhd  upstream 865376dfe78359f37438ee5748a31dea51f9fae0aa384ebf3da5c122c59807a7
+                     here     the same
+  sound_samples.vhd  upstream 1bc2dd8e53135ddd6b49f7f98226bc2205392f36fb39006273ad1c0ab74cccc9
+                     here     the same
+  sound_seq.vhd      upstream f6249d362d9b98429671ae77c3abaabd295466749ef7c564d7bb03ccb05af59a
+                     here     the same
+  sp_palette.vhd     upstream 8e843c2200632ddda219fc5dacd3ddaddfc09ca94096ac004534fa9237f5ef55
+                     here     the same
+  stars.vhd          upstream 4d6012a39d4a847b7d618d25a77d41257c497cdc5ac7f6132ad0c78a1a174bf7
+                     here     the same
+  stars_machine.vhd  upstream c22e7e6bd414a855e5dec139e443b20609cc15793eba4794bfa58def87e121b4
+                     here     the same
+
+This project's own files (GPL-3.0-or-later): galaga_clk18.v, galaga_romwin.v, galaga_hs.v, galaga_inputs.v, galaga_audio.v, galaga_rotw.v, galaga_tdpram.v, ../sim, ../app/lib/galaga.cc.
+Made from the core example's files by trx64mc-cli init (https://github.com/trx64-mc/core-example, GPL-3.0-or-later): layer2_galaga.v, galaga_regs.v, galaga_jrd.v,
+galaga_clk_load.v, the rest of ../app. Ideas, no files, from https://github.com/OldMan2525/defender-trx64u (commit 2aeb7a4f2e7f572e90decb5f6a941801b3afde23).

@@ -1,0 +1,21 @@
+/.sdk/
+/build/
+/.cache/
+/.ci/
+/dist/
+/.Xil/
+/vivado*.log
+/vivado*.jou
+/vivado_pid*.str
+/clockInfo.txt
+__pycache__/
+*.pyc
+.DS_Store
+
+# never commit ROMs or anything made from them
+*.zip
+*.7z
+*.rom
+*.bin
+/roms/
+/sim_out/

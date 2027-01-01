@@ -1,0 +1,50 @@
+# The Galaga core: Dar's Galaga machine with an upright picture on HDMI, its own app, network and USB/SD through the base, no drive.
+# One flat table: the large-core build (tools/build_core.sh, tools/build_part.py read features, defs, rtl, vhdl2008, include_dirs, data_files), the pack
+# (tools/pack_core.sh reads name, version, short, icon, install_dir, install_stage).
+id           = "galaga"
+name         = "Galaga"                 # the .cor manifest's name; app/desc.toml [core] name is the same text
+short        = "GALA"
+version      = "0.2.1"
+parts        = ["t50", "t100"]          # the FPGA parts it is built for: XC7A50T and XC7A100T; without the line the XC7A50T alone
+experimental = true
+# the files the gateware reads besides this core's own: the rows of stage.toml (stage path = file of this repository; the build stages each
+# into build/galaga/stage/). Only the files stage.toml and this table name are built.
+# the host's build switches: features = the host blocks besides the core (uci, jtag, streams), defs = Verilog defines for the whole design.
+features     = "jtag"
+defs         = ""
+# the core's own RTL besides layer2_galaga.v, read in this order by the build
+rtl          = [
+  "rtl/src/T80_Pack.vhd",
+  "rtl/src/T80_ALU.vhd",
+  "rtl/src/T80_MCode.vhd",
+  "rtl/src/T80_Reg.vhd",
+  "rtl/src/T80.vhd",
+  "rtl/src/T80se.vhd",
+  "rtl/src/galaga_dpram.vhd",
+  "rtl/src/gen_ram.vhd",
+  "rtl/src/bg_palette.vhd",
+  "rtl/src/sp_palette.vhd",
+  "rtl/src/rgb.vhd",
+  "rtl/src/sound_samples.vhd",
+  "rtl/src/sound_seq.vhd",
+  "rtl/src/sound_machine.vhd",
+  "rtl/src/galaga_lpf.vhd",
+  "rtl/src/stars.vhd",
+  "rtl/src/stars_machine.vhd",
+  "rtl/src/gen_video.vhd",
+  "rtl/src/mb88.vhd",
+  "rtl/src/galaga.vhd",
+  "rtl/galaga_tdpram.v",
+  "rtl/galaga_clk18.v",
+  "rtl/galaga_hs.v",
+  "rtl/galaga_romwin.v",
+  "rtl/galaga_inputs.v",
+  "rtl/galaga_audio.v",
+  "rtl/galaga_rotw.v",
+  "rtl/galaga_regs.v",
+  "rtl/galaga_clk_load.v",
+  "rtl/galaga_jrd.v",
+]
+# port maps with expressions ("not pause"), as Quartus takes them
+vhdl2008     = true
+icon         = "logo/icon.rgb565"
