@@ -1,6 +1,6 @@
 # Galaga for the TRX64 MultiCore (Commodore 64 Ultimate)
 
-Dar's Galaga machine (MiSTer Arcade-Galaga) with an upright picture on HDMI. **State:** experimental. 0.2.1 is played on a C64 Ultimate (XC7A50T, HDMI): game, sound, Reset and the saved high scores work. USB pads were tried in simulation only.
+Dar's Galaga machine (MiSTer Arcade-Galaga) with an upright picture on HDMI. **State:** experimental. 0.2.1 is played on a C64 Ultimate (XC7A50T, HDMI): game, sound, Reset, the saved high scores and USB gamepads work.
 Licences and changes to the upstream files: `rtl/NOTICE`. Ask the host's author before publishing a `.cor` or this repository.
 
 ## The ROM image
